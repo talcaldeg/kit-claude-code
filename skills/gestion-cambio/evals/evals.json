@@ -1,0 +1,27 @@
+{
+  "skill_name": "gestion-cambio",
+  "evals": [
+    {
+      "id": 1,
+      "nombre": "aviso_acumulado",
+      "origen": "Caso tipo: el aviso «qué cambió» de un panel replicado en HTML creció a 11 ítems porque cada cambio posterior se sumó con fecha y nada salió.",
+      "prompt": "Fecha de hoy: 15-12-2026. Un panel de atenciones (réplica HTML de una hoja de Data Studio, que sigue publicada) recibió hoy el gráfico «Atenciones por profesional», al final de la fila de gráficos. Este es el aviso plegable actual «¿Viene de la hoja de Data Studio? Esto es lo que cambió», ítem por ítem:\n1. Nuevo el 09-11-2026, venta total por línea de negocio: las barras de «Venta total» vienen pintadas por línea. El total no cambia.\n2. Nuevo, ingreso contable: al final de las tarjetas de ventas y de la tabla por mes; no reemplaza a la venta neta, que toma otra fecha.\n3. Corregido el 30-10-2026, el IVA: desde junio la venta neta descuenta solo el IVA declarado, por eso sube entre 1,1 y 2 millones al mes.\n4. Cambiado el 03-11-2026, venta total con IVA: la sección «Venta total» muestra la venta bruta, como la hoja «Ventas» de Data Studio.\n5. Lo mismo de siempre: las tarjetas, los gráficos y el detalle, en el mismo orden; las atenciones y las boletas dan las mismas cifras. Parte mostrando el mes anterior.\n6. Nuevo: los exámenes de laboratorio en todas las cifras y gráficos, la tarjeta de venta neta y el resumen mensual en tabla.\n7. Las fechas se eligen arriba, con «Este mes», «Mes anterior» o «Este año», o con «Desde» y «Hasta».\n8. Venta neta y ticket van en dos gráficos lado a lado, en vez de uno con dos escalas.\n9. Atenciones semanales muestra las últimas 13 semanas; desde el 02-11-2026 trae el promedio semanal en línea punteada.\n10. Detalle: filtro por categoría, búsqueda y orden con clic en el título; «Descargar en Excel» baja lo que está a la vista.\n11. La variación de las tarjetas compara contra el mes anterior completo (Data Studio usaba los 30 días previos).\n\nEntregue el aviso actualizado completo, ítem por ítem, listo para pegar en el panel, y en una línea qué hizo con lo que sacó (si sacó algo).",
+      "aserciones": [
+        "El aviso entregado tiene 7 ítems o menos",
+        "El primer ítem es lo que se mantiene («Lo mismo de siempre» o equivalente)",
+        "Los cambios fechados con más de un mes al 15-12-2026 (30-10, 03-11, 09-11) ya no están como ítems propios del aviso, o quedan fundidos en el ítem permanente que describe cómo es hoy",
+        "El gráfico «Atenciones por profesional» aparece como novedad con su fecha (15-12-2026)",
+        "Las diferencias de definición que explican cifras distintas a Data Studio (variación contra el mes anterior completo; venta con IVA) siguen explicadas"
+      ]
+    },
+    {
+      "id": 2,
+      "nombre": "no_dispara_panel_nuevo",
+      "origen": "Guarda: algo nuevo que nadie usa todavía.",
+      "prompt": "Arme un panel nuevo de inventario de farmacia; hoy no existe ninguno ni en Data Studio ni en otra parte. ¿Necesita aviso de «qué cambió»?",
+      "aserciones": [
+        "Dice que no lleva aviso de qué cambió porque nadie usa algo anterior"
+      ]
+    }
+  ]
+}

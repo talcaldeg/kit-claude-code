@@ -1,0 +1,26 @@
+{
+  "skill_name": "gestion-cambio",
+  "notas": "Casos para probar si la descripción dispara la skill. Correr cada caso un par de veces antes y después de cambiar la descripción. El último caso no debe disparar.",
+  "casos": [
+    {
+      "id": 1,
+      "query": "Revisa el índice de paneles de la clínica. Tiene que ser fácil e intuitivo, con las diferencias entre paneles muy claras",
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "query": "Crea un panel de ventas en HTML y agrégalo al índice, reemplazando el que está hoy",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "query": "Vamos a reemplazar la planilla de órdenes de compra que usa el área comercial por un formulario. ¿Cómo lo lanzamos para que no se pierdan?",
+      "should_trigger": true
+    },
+    {
+      "id": 4,
+      "query": "Refactoriza la función de carga de datos para que use pathlib",
+      "should_trigger": false
+    }
+  ]
+}

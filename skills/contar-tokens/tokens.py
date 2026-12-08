@@ -61,10 +61,12 @@ def proyecto_dir(cwd):
 
 def cmd_fijo(a):
     cwd = Path(a.cwd or os.getcwd()).resolve()
-    filas = []
+    filas, vistos = [], set()
     for f in [CLAUDE / "CLAUDE.md"] + [d / n for d in [cwd, *cwd.parents]
                                        for n in ("CLAUDE.md", "CLAUDE.local.md", ".claude/CLAUDE.md")]:
-        if f.is_file():
+        clave = os.path.normcase(str(f.resolve()))
+        if f.is_file() and clave not in vistos:
+            vistos.add(clave)
             filas.append((str(f), len(leer(f))))
     mem = proyecto_dir(cwd) / "memory" / "MEMORY.md"
     if mem.is_file():
@@ -91,9 +93,16 @@ def cmd_fijo(a):
     print("Una sesión de 100 llamadas relee este bloque 100 veces (desde caché, a ~10 % del precio).")
 
 
+def mtime(p):
+    try:
+        return p.stat().st_mtime
+    except OSError:  # rutas de más de 260 caracteres en Windows
+        return 0
+
+
 def sesiones_recientes(n):
-    archivos = sorted((CLAUDE / "projects").glob("*/*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True)
-    return archivos[:n]
+    archivos = sorted((CLAUDE / "projects").glob("*/*.jsonl"), key=mtime, reverse=True)
+    return [p for p in archivos if mtime(p)][:n]
 
 
 def uso(ruta):
@@ -148,7 +157,7 @@ def cmd_sesion(a):
         ruta = lista[0]
     else:
         ruta = Path(a.ruta)
-    nombres, pesos = {}, []
+    nombres, pesos, vistos = {}, [], set()
     with open(ruta, encoding="utf-8", errors="replace") as fh:
         for linea in fh:
             try:
@@ -156,14 +165,15 @@ def cmd_sesion(a):
             except ValueError:
                 continue
             c = (e.get("message") or {}).get("content")
-            if not isinstance(c, list):
+            if e.get("type") not in ("user", "assistant") or not isinstance(c, list):
                 continue
             for b in c:
                 if b.get("type") == "tool_use":
                     ent = b.get("input") or {}
                     detalle = ent.get("file_path") or ent.get("command") or ent.get("pattern") or ent.get("description") or ""
                     nombres[b.get("id")] = (b.get("name"), str(detalle).replace("\n", " ")[:70])
-                elif b.get("type") == "tool_result":
+                elif b.get("type") == "tool_result" and b.get("tool_use_id") not in vistos:
+                    vistos.add(b.get("tool_use_id"))
                     cont = b.get("content")
                     n = len(cont) if isinstance(cont, str) else sum(
                         len(x.get("text", "")) if x.get("type") == "text" else 3000 for x in (cont or []))

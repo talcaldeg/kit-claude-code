@@ -1,0 +1,26 @@
+{
+  "skill_name": "escribir-como-humano",
+  "notas": "Casos para probar si la descripción dispara la skill. Correr cada caso un par de veces antes y después de cambiar la descripción. El último caso no debe disparar.",
+  "casos": [
+    {
+      "id": 1,
+      "query": "Haz un PDF con todo lo que tengo que saber y decir en la reunión con el gerente. A prueba de tonto",
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "query": "Haz un PDF con todo lo que sabemos sobre el retiro de utilidades, para que el contador revise qué nos conviene. Que sea muy fácil de entender",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "query": "Audita el flujograma del negocio: coherencia, que suene humano, todo políticamente correcto",
+      "should_trigger": true
+    },
+    {
+      "id": 4,
+      "query": "Redacta un WhatsApp corto a mi hermano para confirmar el almuerzo del domingo",
+      "should_trigger": false
+    }
+  ]
+}

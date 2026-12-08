@@ -99,7 +99,7 @@ copiar: el arreglo real depende de los datos que tenga el documento.
   dato correcto por sonar más "natural".
 - El registro que ya haya definido la persona o el proyecto (español formal con usted, sin
   anglicismos evitables, sin emojis salvo que se pidan).
-- La estructura que el tipo de documento exige (una minuta necesita fecha, asistentes y
+- La estructura que el tipo de documento exige (una minuta necesita fecha, participantes y
   acuerdos; una propuesta, alcance, plazo y precio). El checklist ajusta la prosa, no elimina
   las partes obligatorias.
 
