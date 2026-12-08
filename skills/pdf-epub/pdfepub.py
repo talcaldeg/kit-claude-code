@@ -2,7 +2,7 @@
 """Leer, editar y crear PDF y EPUB gastando pocos tokens.
 
 Regla de uso: primero ubicar (info, indice, buscar), después leer solo el tramo
-(texto --paginas / --cap). Nunca volcar un libro entero al chat: --out al scratchpad.
+(texto --paginas / --cap). Nunca volcar un libro entero al chat: --out a un archivo temporal.
 
 LEER (PDF y EPUB; en EPUB la unidad es el capítulo del spine, "cap")
     info      archivo                      páginas/capítulos, metadatos, ¿escaneado?, formularios
