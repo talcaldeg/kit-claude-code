@@ -1,0 +1,16 @@
+# Credenciales: nunca se versionan (creado por respaldo_proyectos.ps1).
+client_secret*.json
+token*.bin
+token*.bin.tmp
+.env
+.env.*
+cred.xml
+*.pem
+*.key
+*.pfx
+*.p12
+
+__pycache__/
+*.pyc
+.venv/
+node_modules/
